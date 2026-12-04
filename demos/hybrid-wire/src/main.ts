@@ -586,8 +586,8 @@ function renderHandshakeOutcome(): string {
 
   const metrics = [
     '<div class="metrics-row">',
-    '<div class="metric-card"><div class="label">Total measured handshake time</div><div class="big-number">' + formatMs(state.timeline.totalTimeMs) + '</div></div>',
-    '<div class="metric-card"><div class="label">Handshake overhead</div><div class="big-number">+2,272 bytes</div></div>',
+    '<div class="metric-card"><div class="label">Local computation time</div><div class="big-number">' + formatMs(state.timeline.totalTimeMs) + '</div></div>',
+    '<div class="metric-card"><div class="label">Added ML-KEM payload</div><div class="big-number">+2,272 bytes</div></div>',
     '<div class="metric-card"><div class="label">Session key length</div><div class="big-number">32 bytes</div></div>',
     '</div>',
   ].join('');
@@ -631,16 +631,16 @@ function renderKemAside(): string {
 
 function renderWiresTab(): string {
   const benchmarkStatus = state.benchmarkStatus === 'running'
-    ? '<p>Running 50 iterations without blocking the UI…</p>'
+    ? '<p>Measuring 50 rounds per path…</p>'
     : state.benchmark
       ? [
           '<div class="cards-grid">',
-          '<div class="benchmark-card"><h4>X25519</h4><p><strong>' + state.benchmark.x25519OpsPerSecond.toFixed(2) + '</strong> ops/s</p><p>Total: ' + formatMs(state.benchmark.durationsMs.x25519) + '</p></div>',
-          '<div class="benchmark-card"><h4>ML-KEM-768</h4><p><strong>' + state.benchmark.mlkemOpsPerSecond.toFixed(2) + '</strong> ops/s</p><p>Total: ' + formatMs(state.benchmark.durationsMs.mlkem) + '</p></div>',
-          '<div class="benchmark-card"><h4>Hybrid</h4><p><strong>' + state.benchmark.hybridOpsPerSecond.toFixed(2) + '</strong> ops/s</p><p>Overhead vs X25519: ' + state.benchmark.hybridOverheadPercent.toFixed(2) + '%</p></div>',
+          '<div class="benchmark-card"><h4>X25519</h4><p><strong>' + state.benchmark.x25519OpsPerSecond.toFixed(2) + '</strong> rounds/s</p><p>Total: ' + formatMs(state.benchmark.durationsMs.x25519) + '</p></div>',
+          '<div class="benchmark-card"><h4>ML-KEM-768</h4><p><strong>' + state.benchmark.mlkemOpsPerSecond.toFixed(2) + '</strong> rounds/s</p><p>Total: ' + formatMs(state.benchmark.durationsMs.mlkem) + '</p></div>',
+          '<div class="benchmark-card"><h4>Hybrid</h4><p><strong>' + state.benchmark.hybridOpsPerSecond.toFixed(2) + '</strong> rounds/s</p><p>Elapsed time change vs X25519: ' + state.benchmark.hybridOverheadPercent.toFixed(2) + '%</p></div>',
           '</div>',
         ].join('')
-      : '<p>No benchmark results yet. Click the button to measure the three handshakes.</p>';
+      : '<p>No benchmark results yet.</p>';
 
   return [
     '<section class="panel">',
@@ -649,14 +649,14 @@ function renderWiresTab(): string {
     '<div class="cards-grid">',
     '<div class="wire-card blue"><h3>X25519 wire</h3><p>Curve25519 ECDH keeps forward secrecy fast and compact.</p><ul><li>Public key: 32 bytes</li><li>Shared secret: 32 bytes</li><li>Strength: mature classical elliptic-curve exchange</li></ul></div>',
     '<div class="wire-card purple"><h3>ML-KEM-768 wire</h3><p>NIST FIPS 203 key encapsulation adds post-quantum protection.</p><ul><li>Public key: 1,184 bytes</li><li>Ciphertext: 1,088 bytes</li><li>Shared secret: 32 bytes</li></ul></div>',
-    '<div class="metric-card"><h3>Total overhead vs pure X25519</h3><div class="big-number">+2,272 bytes</div><p>The extra bytes are the ML-KEM public key plus the returned ciphertext.</p></div>',
+    '<div class="metric-card"><h3>Added ML-KEM payload vs X25519</h3><div class="big-number">+2,272 bytes</div><p>The 1,184-byte encapsulation key and 1,088-byte ciphertext add 2,272 bytes before protocol framing.</p></div>',
     '</div>',
     '<h3>HKDF combiner</h3>',
     '<pre class="formula" tabindex="0" role="region" aria-label="HKDF combiner formula">session_key = HKDF-SHA-256(\nikm = x25519_secret || mlkem_secret,\nsalt = 32 zero bytes,\ninfo = "hybrid-wire-v1",\nlength = 32 bytes\n)</pre>',
     '<p class="standard-note">This formula belongs to this browser teaching exchange. The finalized TLS X25519MLKEM768 group instead puts ML-KEM first in its client share, server share, and shared secret; TLS derives traffic keys through its own transcript-bound key schedule. See <a href="https://www.rfc-editor.org/rfc/rfc10024.html#section-4">RFC 10024 §4 (August 2026)</a> and the <a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-3">RFC 9954 TLS hybrid framework (July 2026)</a>. The displayed exchange is not wire-compatible with TLS.</p>',
     '<section class="benchmark-card">',
-    '<h3>Performance benchmark</h3>',
-    '<p>The hybrid handshake is slower than X25519 alone but faster than many people expect. Chrome ships this cost for each protected HTTPS connection.</p>',
+    '<h3>Local browser benchmark</h3>',
+    '<p>The benchmark measures 50 rounds per path on this browser and device, including both roles and a scheduled yield every five rounds. It uses no separate warm-up. The network and TLS handshake processing are outside this measurement. <a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-1.4">RFC 9954 §1.4</a> describes additional factors in connection latency.</p>',
     '<div class="button-row"><button class="action-button" id="run-benchmark">Run benchmark</button></div>',
     benchmarkStatus,
     '</section>',
@@ -1269,6 +1269,7 @@ async function handleBenchmark(): Promise<void> {
   }
 
   state.benchmarkStatus = 'running';
+  state.benchmark = null;
   state.notice = 'Benchmark is running...';
   render();
 
