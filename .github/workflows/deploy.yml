@@ -24,21 +24,6 @@ jobs:
         working-directory: demos/hybrid-wire
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
-          persist-credentials: false
-
-      - name: Confirm this reviewed lesson and release
-        id: lesson-scope
-        run: |
-          set -euo pipefail
-          test "$GITHUB_EVENT_NAME" = push
-          test "$GITHUB_REF" = refs/heads/main
-          test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$(git rev-parse HEAD^)" = 'f0f2884bd6c1990b1ee40cc980d6e9dca858f0b3'
-          source=$(git ls-tree -r --full-tree HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-          test "$source" = '1f8d2b01ccd4ea940d7ae9ba3b57c69a0b9796c296b2bdac59c9dd1150438e9e'
-          echo 'approved=true' >> "$GITHUB_OUTPUT"
 
       - name: No reviewed-release bypass in any workflow
         # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
@@ -70,15 +55,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Standard tests
-        if: steps.lesson-scope.outputs.approved != 'true'
-        run: npm test
-
-      - name: Focused standards and publication checks
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          npx --no-install vitest run src/__tests__/combiner-reference.test.ts src/__tests__/sp800-56c-claim.test.ts
-          node --test tests/publish-request.test.mjs
+      - run: npm test
 
       - run: npm run build
 
@@ -86,25 +63,10 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Accessibility + mobile audit (axe-core, WCAG A/AA)
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm run audit:a11y
 
       - name: Strict WCAG a11y gate (Playwright + axe, both themes)
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm run test:a11y
-
-      - name: Check the reviewed benchmark and artifact checksum
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          npx --no-install playwright test e2e/benchmark-scope.spec.ts
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          0e76716ecadc3945f8b2936db2bf1a4ae4b86c04a44dcf47fa27d80683bf90e6  dist/assets/index-22i2J_XJ.js
-          a97532821b4542af9a32e3f91643d88c4ee3897ba305532594d9a3d416bf2972  dist/assets/index-BNRKVK9V.css
-          80926ebdb7f519bc6d3ebd496d737f37e157bf7cd550a8d809b2fd3edc22acf2  dist/index.html
-          SHA256
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
 
       - uses: actions/upload-pages-artifact@v5
         with:
