@@ -13,16 +13,16 @@
     "deploy": "gh workflow run deploy.yml --repo systemslibrarian/crypto-lab-hybrid-wire --ref main"
   },
   "dependencies": {
-    "@noble/curves": "^2.4.0",
+    "@noble/curves": "^2.5.0",
     "@noble/post-quantum": "^0.7.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@noble/hashes": "2.4.0",
-    "@playwright/test": "^1.65.1",
+    "@noble/hashes": "2.5.0",
+    "@playwright/test": "^1.65.2",
     "playwright": "^1.61.1",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2"
   }
 }
