@@ -222,7 +222,7 @@ function renderHero(): string {
     '</div>',
     '<aside class="cl-hero-why" aria-label="Why it matters">',
     '<span class="cl-hero-why-label">WHY IT MATTERS</span>',
-    '<p class="cl-hero-why-text">Quantum computers already exist. Q-Day would require a machine powerful and reliable enough to break key exchanges such as X25519. Mixing in ML-KEM aims to keep recorded traffic private even then.</p>',
+    '<p class="cl-hero-why-text">Quantum computers exist today. A fault-tolerant machine can still be too small or slow for Q-Day, when it could compromise an exchange like X25519 at real key sizes. Mixing in ML-KEM aims to keep recorded traffic private even then.</p>',
     '</aside>',
     '</header>',
   ].join('');
