@@ -87,7 +87,7 @@ const stepDetails = [
 
 const threatRows = [
   ['Classical attacker today', 'Can watch traffic and record the transcript', 'Needs to break both wires', 'Session stays safe'],
-  ['Harvest-now, decrypt-later adversary', 'Can store ciphertext until a future quantum computer exists', 'X25519 may weaken later, ML-KEM still protects the key', 'Session stays safe'],
+  ['Harvest-now, decrypt-later adversary', 'Can keep traffic until a machine can break X25519', 'X25519 may weaken later, ML-KEM still protects the key', 'Session stays safe'],
   ['Hypothetical ML-KEM break', 'Finds a future attack on the PQ wire only', 'X25519 still protects the key exchange', 'Session stays safe'],
   ['Break both wires at once', 'Compromises X25519 and ML-KEM simultaneously', 'Both secrets collapse together', 'Session is compromised'],
 ];
@@ -222,7 +222,7 @@ function renderHero(): string {
     '</div>',
     '<aside class="cl-hero-why" aria-label="Why it matters">',
     '<span class="cl-hero-why-label">WHY IT MATTERS</span>',
-    '<p class="cl-hero-why-text">A recorded handshake can be broken years later once quantum computers arrive. Binding a classical and a post-quantum secret together means an attacker must defeat both wires at once, so today’s traffic stays confidential well into the future.</p>',
+    '<p class="cl-hero-why-text">Quantum computers already exist. Q-Day would require a machine powerful and reliable enough to break key exchanges such as X25519. Mixing in ML-KEM aims to keep recorded traffic private even then.</p>',
     '</aside>',
     '</header>',
   ].join('');
@@ -807,7 +807,7 @@ function renderThreatTab(): string {
     '</tbody></table>',
     '</div>',
     '<div class="quote">',
-    '<strong>Harvest now, decrypt later:</strong> if an attacker records the handshake today and breaks X25519 years later with a quantum computer, the ML-KEM half still blocks recovery of the session key. They must break both wires at once.',
+    '<strong>Harvest now, decrypt later:</strong> if an attacker records the handshake today and breaks X25519 years later with a sufficiently large, fault-tolerant quantum computer, the ML-KEM half still blocks recovery of the session key. They must break both wires at once.',
     '</div>',
     '</section>',
   ].join('');
@@ -867,7 +867,7 @@ function renderWhyTab(): string {
     '<section class="panel">',
     '<h2>Why hybrid?</h2>',
     '<div class="cards-grid">',
-    '<div class="connection-card"><h3>X25519 alone</h3><p>Compact and fast, but a future quantum computer could eventually threaten long-term confidentiality of recorded traffic.</p></div>',
+    '<div class="connection-card"><h3>X25519 alone</h3><p>Compact and fast, but a cryptographically relevant quantum computer could threaten long-term confidentiality of recorded traffic.</p></div>',
     '<div class="connection-card"><h3>ML-KEM alone</h3><p>Post-quantum protection is strong, but deployments often prefer a transitional path that still includes a mature classical primitive.</p></div>',
     '<div class="connection-card"><h3>Hybrid together</h3><p>NIST SP 800-56C Rev. 2 <em>permits</em> a “hybrid” shared secret of the form Z′ = Z || T — a standard shared secret followed by an auxiliary one generated some other way — and derives keying material from it exactly as from a standard Z. It permits rather than recommends, and names no pairing. HKDF then lets both secrets contribute, so the session survives if either primitive remains secure.</p></div>',
     '</div>',
