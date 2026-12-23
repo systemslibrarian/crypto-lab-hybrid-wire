@@ -195,11 +195,13 @@ function escapeHtml(value: string): string {
 }
 
 function renderTabs(): string {
+  // The exhibit strip: each tab carries its two-digit exhibit number in an
+  // aria-hidden span, so the tab is still named by its title alone.
   return tabs
-    .map(function (tab) {
+    .map(function (tab, index) {
       const isActive = state.activeTab === tab.id;
-      const activeClass = isActive ? ' active' : '';
-      return '<button class="tab-button' + activeClass + '" data-tab="' + tab.id + '" role="tab" aria-selected="' + isActive + '" aria-controls="tab-panel-' + tab.id + '" id="tab-' + tab.id + '">' + tab.label + '</button>';
+      const number = String(index + 1).padStart(2, '0');
+      return '<button class="exhibit-strip-item" type="button" data-tab="' + tab.id + '" role="tab" aria-selected="' + isActive + '" aria-controls="tab-panel-' + tab.id + '" id="tab-' + tab.id + '"><span class="exhibit-strip-num" aria-hidden="true">' + number + '</span> ' + tab.label + '</button>';
     })
     .join('');
 }
@@ -915,7 +917,7 @@ function render(): void {
   appRoot!.innerHTML = [
     '<div class="app-shell">',
     renderHero(),
-    '<nav class="tabs" role="tablist" aria-label="Demo sections">' + renderTabs() + '</nav>',
+    '<nav class="exhibit-strip" role="tablist" aria-label="Demo sections">' + renderTabs() + '</nav>',
     '<div id="tab-panel-' + state.activeTab + '" role="tabpanel" aria-labelledby="tab-' + state.activeTab + '">' + renderPanelContent() + '</div>',
     '<div aria-live="polite" role="status">' + renderNotice() + '</div>',
     '<p class="footer-note"><strong>Not production crypto — a teaching demo.</strong> This is a browser demonstration of the hybrid handshake, not a vetted, hardened, side-channel-resistant library. Use a reviewed TLS stack (for example the IETF X25519MLKEM768 group) for real deployments.</p>',
@@ -929,14 +931,24 @@ function render(): void {
 
 function attachListeners(): void {
   document.querySelectorAll<HTMLElement>('[data-tab]').forEach(function (element) {
-    element.onclick = function () {
+    element.onclick = function (event: MouseEvent) {
       const nextTab = element.dataset.tab as TabId | undefined;
       if (nextTab) {
         state.activeTab = nextTab;
         render();
         const newTab = document.querySelector<HTMLElement>('#tab-' + nextTab);
+        // A pointer click brings the panel's top just under the sticky top bar
+        // (its scroll-margin-top clears the bar). Keyboard activation (arrow
+        // keys, Home, End, Enter, Space: event.detail is 0) brings the focused
+        // tab into view instead, below the bar, so focus is never hidden under it.
+        const fromPointer = event.detail > 0;
         if (newTab) {
-          newTab.focus();
+          newTab.focus({ preventScroll: true });
+        }
+        if (fromPointer) {
+          document.querySelector<HTMLElement>('#tab-panel-' + nextTab)?.scrollIntoView({ block: 'start' });
+        } else if (newTab) {
+          newTab.scrollIntoView({ block: 'nearest' });
         }
       }
     };
