@@ -26,5 +26,19 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
-  }
+  },
+  "readingTargets": [
+    {
+      "file": "README.md",
+      "format": "markdown"
+    },
+    {
+      "file": "../../README.md",
+      "format": "markdown"
+    },
+    {
+      "file": "index.html",
+      "format": "html"
+    }
+  ]
 }

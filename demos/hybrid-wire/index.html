@@ -150,25 +150,37 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Specifications and construction references for the components discussed in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>ML-KEM specification.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The algorithm and encoding reference for the KEM component.</li>
-      <li role="listitem"><strong>X25519 specification.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The function and encoding reference for the curve component.</li>
-      <li role="listitem"><strong>HKDF specification.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The extract-and-expand key derivation specification.</li>
-      <li role="listitem"><strong>Hybrid TLS profile.</strong> K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026. <a href="https://doi.org/10.17487/RFC10024" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC10024</a>. The published TLS profile for comparison with the teaching handshake; the lab is not a TLS implementation.</li>
+      <li><strong>Quantum attack on the classical wire.</strong> Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), pp. 1484–1509, 1997. <a href="https://doi.org/10.1137/S0097539795293172" target="_blank" rel="noopener noreferrer">doi:10.1137/S0097539795293172</a>. Gives efficient quantum algorithms for factoring and discrete logarithms, the kind of attack that would break the X25519 wire; it is why the Threat model treats recorded traffic as at risk later (harvest now, decrypt later).</li>
+      <li><strong>Break of a post-quantum key exchange.</strong> Wouter Castryck, Thomas Decru. An Efficient Key Recovery Attack on SIDH. Advances in Cryptology – EUROCRYPT 2023, pp. 423–447, 2023. <a href="https://doi.org/10.1007/978-3-031-30589-4_15" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-30589-4_15</a>. Recovers the secret key of SIDH, an isogeny-based post-quantum key exchange, efficiently: a real case of a post-quantum wire failing, the event the Threat model&#39;s ML-KEM switch imagines, and the reason the hybrid keeps X25519.</li>
+      <li><strong>ML-KEM specification.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The algorithm and encoding reference for the KEM component.</li>
+      <li><strong>X25519 specification.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The function and encoding reference for the curve component.</li>
+      <li><strong>HKDF specification.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The extract-and-expand key derivation specification.</li>
+      <li><strong>KEM combiner theory.</strong> Federico Giacon, Felix Heuer, Bertram Poettering. KEM Combiners. Public-Key Cryptography – PKC 2018, pp. 190–218, 2018. <a href="https://doi.org/10.1007/978-3-319-76578-5_7" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-76578-5_7</a>. Shows that a parallel KEM combiner whose core function is a split-key pseudorandom function stays IND-CCA secure if at least one ingredient KEM does: the general theory behind the lab&#39;s either-wire-survives goal for its HKDF combiner.</li>
+      <li><strong>X25519 and ML-KEM-768 hybrid KEM.</strong> Manuel Barbosa, Deirdre Connolly, João Diogo Duarte, Aaron Kaiser, Peter Schwabe, Karolin Varner, Bas Westerbaan. X-Wing. IACR Communications in Cryptology, 2024. <a href="https://doi.org/10.62056/a3qj89n4e" target="_blank" rel="noopener noreferrer">doi:10.62056/a3qj89n4e</a>. A hybrid KEM built from the same two parts, X25519 and ML-KEM-768, with a proof that it is IND-CCA secure if either part is secure; compare what its combiner hashes with this lab&#39;s HKDF combiner, which does not bind the ciphertext or public keys.</li>
+      <li><strong>Hybrid TLS profile.</strong> K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026. <a href="https://doi.org/10.17487/RFC10024" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC10024</a>. The published TLS profile for comparison with the teaching handshake; the lab is not a TLS implementation.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
 
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-guide/">Hybrid Guide</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/">PQ TLS Handshake</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">Kyber Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-sign/">Hybrid Sign</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/">Ratchet Wire</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
 <footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; margin-top: 2rem;">
-      <p style="margin: 0 0 0.75rem;">Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-guide/" target="_blank" rel="noreferrer">crypto-lab-hybrid-guide</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/" target="_blank" rel="noreferrer">crypto-lab-pq-tls-handshake</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/" target="_blank" rel="noreferrer">crypto-lab-kyber-vault</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-sign/" target="_blank" rel="noreferrer">crypto-lab-hybrid-sign</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/" target="_blank" rel="noreferrer">crypto-lab-ratchet-wire</a>
-      </p>
       Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
     </footer>
     <script type="module" src="/src/main.ts"></script>

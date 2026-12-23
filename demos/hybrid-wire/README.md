@@ -87,14 +87,6 @@ precise implementation boundary.
 
 This project is one entry in the broader suite at https://systemslibrarian.github.io/crypto-lab/.
 
-### Related Demos
-
-- [crypto-lab-hybrid-guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) — the decision guide and combiner theory behind this exact hybrid.
-- [crypto-lab-pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) — the X25519MLKEM768 hybrid inside a real TLS 1.3 key schedule.
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM (FIPS 203), the post-quantum wire of this exchange.
-- [crypto-lab-hybrid-sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) — the same defense-in-depth idea applied to signatures.
-- [crypto-lab-ratchet-wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) — a Double Ratchet over X25519 + HKDF + AES-256-GCM, the classical messaging counterpart.
-
 Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
 
 ## Publishing requests
@@ -112,11 +104,29 @@ Deployment history source: [Google, September 13, 2024 — A new path for Kyber 
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Quantum attack on the classical wire.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), pp. 1484–1509, 1997. [doi:10.1137/S0097539795293172](https://doi.org/10.1137/S0097539795293172). Gives efficient quantum algorithms for factoring and discrete logarithms, the kind of attack that would break the X25519 wire; it is why the Threat model treats recorded traffic as at risk later (harvest now, decrypt later).
+- **Break of a post-quantum key exchange.** Wouter Castryck, Thomas Decru. An Efficient Key Recovery Attack on SIDH. Advances in Cryptology – EUROCRYPT 2023, pp. 423–447, 2023. [doi:10.1007/978-3-031-30589-4_15](https://doi.org/10.1007/978-3-031-30589-4_15). Recovers the secret key of SIDH, an isogeny-based post-quantum key exchange, efficiently: a real case of a post-quantum wire failing, the event the Threat model's ML-KEM switch imagines, and the reason the hybrid keeps X25519.
 - **ML-KEM specification.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The algorithm and encoding reference for the KEM component.
 - **X25519 specification.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The function and encoding reference for the curve component.
 - **HKDF specification.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand key derivation specification.
+- **KEM combiner theory.** Federico Giacon, Felix Heuer, Bertram Poettering. KEM Combiners. Public-Key Cryptography – PKC 2018, pp. 190–218, 2018. [doi:10.1007/978-3-319-76578-5_7](https://doi.org/10.1007/978-3-319-76578-5_7). Shows that a parallel KEM combiner whose core function is a split-key pseudorandom function stays IND-CCA secure if at least one ingredient KEM does: the general theory behind the lab's either-wire-survives goal for its HKDF combiner.
+- **X25519 and ML-KEM-768 hybrid KEM.** Manuel Barbosa, Deirdre Connolly, João Diogo Duarte, Aaron Kaiser, Peter Schwabe, Karolin Varner, Bas Westerbaan. X-Wing. IACR Communications in Cryptology, 2024. [doi:10.62056/a3qj89n4e](https://doi.org/10.62056/a3qj89n4e). A hybrid KEM built from the same two parts, X25519 and ML-KEM-768, with a proof that it is IND-CCA secure if either part is secure; compare what its combiner hashes with this lab's HKDF combiner, which does not bind the ciphertext or public keys.
 - **Hybrid TLS profile.** K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026. [doi:10.17487/RFC10024](https://doi.org/10.17487/RFC10024). The published TLS profile for comparison with the teaching handshake; the lab is not a TLS implementation.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/)
+- [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+- [Hybrid Sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/)
+- [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/)
+
+<!-- END GENERATED RELATED DEMOS -->
