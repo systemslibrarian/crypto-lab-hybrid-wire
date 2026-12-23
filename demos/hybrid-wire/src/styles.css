@@ -322,7 +322,9 @@ code {
 
 /* The exhibit strip. --strip-line is the cell boundary: map it to the lab's control-border colour, which must reach 3:1
    against the page background and against a cell, hovered or not (the lab's non-text contrast gate measures it).
-   Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+   Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge.
+   The cell lines are real borders, not an inset box-shadow: the lab's non-text contrast gate (e2e/nontext.ts) reads a
+   control's border and fill, and a shadow-drawn edge would leave each tab measured as fill against surround (1.0:1). */
 .exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
 .exhibit-strip > ol,
 .exhibit-strip[role="tablist"] {
@@ -349,9 +351,10 @@ code {
   margin: 0;
   padding: .65rem .7rem;
   border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
   border-bottom: 3px solid transparent;
   border-radius: 0;
-  box-shadow: inset 1px 1px 0 var(--strip-line);
   background: var(--surface);
   color: var(--text);
   font: inherit;
