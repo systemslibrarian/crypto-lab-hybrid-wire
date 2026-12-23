@@ -13,7 +13,7 @@
     "doi": "10.1007/978-3-031-30589-4_15",
     "catalogId": "CL235",
     "checkedUtc": "2026-12-23",
-    "note": "Recovers the secret key of SIDH, an isogeny-based post-quantum key exchange, efficiently: a real case of a post-quantum wire failing, the event the Threat model's ML-KEM switch imagines, and the reason the hybrid keeps X25519."
+    "note": "Recovers the secret key of SIDH, an isogeny-based post-quantum key exchange, efficiently: a real case of a post-quantum wire failing, the event the Threat model's ML-KEM switch imagines, and a reason the hybrid keeps X25519."
   },
   {
     "label": "ML-KEM specification",
