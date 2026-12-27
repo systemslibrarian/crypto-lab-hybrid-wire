@@ -31,6 +31,7 @@ The exhibit is layered for both newcomers and cryptographers:
 3. **Threat model** — the "prove it yourself" resilience explorer. Toggles define **"broken"** explicitly ("assume the attacker has recovered *this* wire's 32-byte secret") and, when a wire is broken, reveal its live secret bytes as *known to attacker* while the surviving wire's bytes stay masked — so a learner literally sees that HKDF's input is still half-unknown after a single break. The verdict underneath is not a lookup on the two toggles: every repaint runs a real reconstruction against a real AES-256-GCM record and reports what it did, down to a measurement line ("8 derivations · 0 opened the record · best candidate matched 0/32 bytes").
 4. **Deployed today** — real-world hybrid rollouts (Chrome, Cloudflare, Signal PQXDH, AWS s2n-tls, iMessage PQ3, OpenSSH).
 5. **Why hybrid** — the rationale, portfolio connections, and a **"Twice as strong? No"** callout that names and refutes the natural wrong guess (hybrid is a hedge in series — break both to win — not a doubling of security bits).
+6. **Challenge** — students write `predict(scenario)` in Python and name which of six recorded sessions an attacker can decrypt. The lab then runs the handshakes and the attack. The [main README](../../README.md#challenge-predict-which-sessions-open) has the rules and the predicted results.
 
 The hybrid security claim is *run*, not encoded: `src/crypto/security.ts` performs the reconstruction and derives the verdict from it, and the interactive explorer and the test suite drive exactly the same attack. The unit tests include the negative case — with both secrets leaked the reconstruction must genuinely recover the key and open the record — so the "still safe" results mean something.
 
@@ -52,13 +53,20 @@ determinism and independence, forgery rejection, and the resilience claim) plus 
 strict accessibility gate driven by Playwright + axe-core.
 
 ```bash
-npm test          # Vitest: crypto correctness + resilience claim (src/__tests__/)
+npm test          # Python kit, then Vitest: crypto, resilience claim and the Challenge
 npm run build     # type-check (tsc --noEmit) + production build
 npm run test:a11y # Playwright + axe-core WCAG A/AA gate, both themes
+npm run test:challenge-mutations # five deliberate mistakes in the Challenge rules
 ```
 
-`npm test` runs only the unit suite under `src/__tests__/`; the Playwright a11y
-specs under `e2e/` are a separate command and are not collected by Vitest.
+`npm test` runs the checks of the Python kit, which need Python 3.10 or newer, and the
+unit suites under `src/__tests__/` and `src/challenge/`. The Playwright specs under `e2e/`
+are a separate command and are not collected by Vitest.
+
+The Challenge has 11 unit tests, 15 tests of its Python kit, and 13 browser tests that run
+real Python in the page, with an axe check of the finished panel at three widths.
+`npm run test:challenge-mutations` makes 5 mistakes in the rules, one at a time, and requires
+a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## 6. A Note on the Combiner
 

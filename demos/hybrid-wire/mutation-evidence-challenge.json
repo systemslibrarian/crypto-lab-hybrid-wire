@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-27T21:48:42.211Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "7c675cdb830f9a19761cdfbe5c56f53d35a2b4022899405b6dfcf9f8720b52d0",
+  "baselineArtifactSha256": "9c1bcb10411d06b5ee64c2f584958399d5f35b93bb26654b49f562d051d25310",
+  "restoredArtifactSha256": "9c1bcb10411d06b5ee64c2f584958399d5f35b93bb26654b49f562d051d25310",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "eb09000d3a9a82be2b16660849d3a1a6a5933b5ce9a47209cd4d8b16d4fb6b05",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "f076cc9b9178d09d6a53649ca4fca9ab4fb9d526c023930e6b6d55ab45972767",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "the attacker is given a missing ML-KEM secret",
+      "file": "src/challenge/which-sessions-open.ts",
+      "artifactSha256": "d011740fa3ccb1453b7d8d73a66a08f6662902b2f5139b3c164b3f79f44f72c7",
+      "failedTest": "reproduces every scenario that was worked out by hand, with real handshakes"
+    },
+    {
+      "name": "the attacker uses a secret of another session",
+      "file": "src/challenge/which-sessions-open.ts",
+      "artifactSha256": "3429bbd515e1c62e7f6c3e028b16ebbef28af40e5126e88d968e2b072d432bbc",
+      "failedTest": "reproduces every scenario that was worked out by hand, with real handshakes"
+    },
+    {
+      "name": "the attacker never uses a private key of Alice",
+      "file": "src/challenge/which-sessions-open.ts",
+      "artifactSha256": "c1a7bf1335c7c163d636b6e499075768d23e3c5aea46d0b0a036b58ae55585c0",
+      "failedTest": "reproduces every scenario that was worked out by hand, with real handshakes"
+    }
+  ],
+  "allKilled": true
+}

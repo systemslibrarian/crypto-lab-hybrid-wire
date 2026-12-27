@@ -4,6 +4,8 @@
 
 This project is a browser teaching demo of a hybrid key exchange that combines X25519 and ML-KEM-768, then derives a session key with HKDF-SHA-256 for AES-256-GCM message encryption. It illustrates the transition problem where systems need confidentiality against both classical and future quantum-capable adversaries. The design is asymmetric and post-quantum-hybrid: two independent key-establishment wires are combined into one session key. Under the demo's passive, one-component-compromised model, its security goal is that the session key remains protected if either X25519 or ML-KEM-768 remains secure. The demo does not authenticate peers.
 
+In the **Challenge**, students write a Python rule that predicts which of six recorded sessions an attacker can decrypt after it recovered a mix of keys and secrets. The lab then runs all six handshakes and lets the attacker try.
+
 ## When to Use It
 
 This is where hybrid key exchange runs in the real world, not advice to use this code: the lab exists to show how such a handshake fits together.
@@ -18,7 +20,7 @@ This is where hybrid key exchange runs in the real world, not advice to use this
 
 **[systemslibrarian.github.io/crypto-lab-hybrid-wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/)**
 
-The demo lets you step through a six-stage handshake, watch both shared secrets feed the HKDF combiner, and run encrypted chat with tamper detection after session derivation. The threat-model tab is interactive and computes its verdict: toggle either wire to "broken" and the attacker gets that wire's real secret, runs the real HKDF combiner over it plus a guess for the rest, and tries to decrypt a record encrypted under the live session key. For the particular guesses tried by this exhibit, a matching decryption shows that the supplied inputs reproduced the session key. The experiment measures neither the entropy of an undisclosed input nor the security of a complete authenticated handshake. You can navigate tabs for the live handshake, two-wire breakdown, resilience explorer, deployed examples, and rationale. The benchmark runs 50 rounds per path in this browser, including both roles and a scheduled yield every five rounds. It uses no separate warm-up. Network latency, TLS processing and peer authentication are outside that measurement.
+The demo lets you step through a six-stage handshake, watch both shared secrets feed the HKDF combiner, and run encrypted chat with tamper detection after session derivation. The threat-model tab is interactive and computes its verdict: toggle either wire to "broken" and the attacker gets that wire's real secret, runs the real HKDF combiner over it plus a guess for the rest, and tries to decrypt a record encrypted under the live session key. For the particular guesses tried by this exhibit, a matching decryption shows that the supplied inputs reproduced the session key. The experiment measures neither the entropy of an undisclosed input nor the security of a complete authenticated handshake. You can navigate tabs for the live handshake, two-wire breakdown, resilience explorer, deployed examples, rationale, and the [Challenge](#challenge-predict-which-sessions-open). The benchmark runs 50 rounds per path in this browser, including both roles and a scheduled yield every five rounds. It uses no separate warm-up. Network latency, TLS processing and peer authentication are outside that measurement.
 
 ### Relationship to the TLS standard
 
@@ -32,6 +34,29 @@ framework is [RFC 9954 (July 2026)](https://www.rfc-editor.org/rfc/rfc9954.html)
 TLS also supplies transcript binding and authenticated handshakes, which this
 browser exchange does not model. For implementation details and limitations,
 see the [demo README](demos/hybrid-wire/README.md#6-a-note-on-the-combiner).
+
+## Challenge: Predict Which Sessions Open
+
+The [Challenge tab](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| six recorded sessions, each with the numbers of the X25519 key and the ML-KEM key of Bob that it used, and a list of the private keys and shared secrets that the attacker recovered | a list of six answers, in the order of the sessions: `True` if the attacker can decrypt the session |
+
+A game is won only when all six answers agree with the lab. The lab computes no outcome before it has the answers. It then runs six handshakes with the same X25519, ML-KEM-768 and HKDF code as the exhibits, gives the attacker everything on the list, and lets it try every session key that it can make on every record.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | A session opens exactly when the attacker has the X25519 secret and the ML-KEM secret of that same session. |
+| The starter, which answers `False` for every session | none | In every game at least two sessions can be decrypted. |
+| A program that takes one broken wire as enough | none | Every scenario has a session for which this gives the wrong answer. |
+| The best guess without the scenario | 1 in 50 | The answers are drawn first. The 50 lists with at least two `True` and two `False` are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about secrets that the attacker already has. It does not say how hard it is to recover one, and it does not test X25519 or ML-KEM.
+
+The rules of the game are in `demos/hybrid-wire/src/challenge/which-sessions-open.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `hybrid-wire-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else, so two small stand-ins take the place of ML-KEM-768 and AES-256-GCM. Its source is in [`demos/hybrid-wire/python/`](demos/hybrid-wire/python/), with its own [README](demos/hybrid-wire/python/README.md).
 
 ## What Can Go Wrong
 

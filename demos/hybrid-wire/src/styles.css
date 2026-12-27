@@ -320,6 +320,46 @@ code {
   border-color: var(--accent-blue);
 }
 
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names. The
+   lab's surfaces are translucent, so the panel names the opaque colours that they come out as. */
+.challenge-callout { margin: 0; }
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  --student-accent: #60a5fa;
+  --student-accent-hover: #93c5fd;
+  --student-accent-ink: #08111f;
+  --student-bg: #060d1a;
+  --student-bg-raised: #0f172a;
+  --student-surface: #0b1426;
+  --student-surface-2: #142038;
+  --student-surface-3: #1b2a47;
+  --student-border: #334463;
+  --student-border-strong: #7f8fa8;
+  --student-text: #e7eefc;
+  --student-text-dim: #c8d5f2;
+  --student-text-muted: #9ab3e7;
+  --student-neutral: #9ab3e7;
+  --student-neutral-bg: #0f172a;
+  --student-ok: #4ade80;
+  --student-ok-bg: #082019;
+  --student-ok-ink: #e7eefc;
+  --student-warning: #facc15;
+  --student-warning-bg: #221d0a;
+  --student-alarm: #f87171;
+  --student-alarm-bg: #260d12;
+  --student-alarm-ink: #e7eefc;
+  --student-mono: 'SFMono-Regular', 'Consolas', monospace;
+  --student-display: Inter, 'Segoe UI', sans-serif;
+  margin: 1rem 0 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #0b1426;
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+.footer-notes { margin-top: 1rem; }
+
 /* The exhibit strip. --strip-line is the cell boundary: map it to the lab's control-border colour, which must reach 3:1
    against the page background and against a cell, hovered or not (the lab's non-text contrast gate measures it).
    Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge.
@@ -381,6 +421,7 @@ code {
 /* A click on a tab brings its panel's top just under the sticky top bar; a tab
    reached from the keyboard is scrolled to sit below the bar, never under it. */
 [id^="tab-panel-"],
+#challenge,
 .exhibit-strip-item {
   scroll-margin-top: 4.75rem;
 }

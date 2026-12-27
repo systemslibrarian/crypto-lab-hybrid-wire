@@ -1,0 +1,440 @@
+{
+ "about": "Scenarios with answers worked out by hand. The page and the kit both have to reproduce them.",
+ "scenarios": [
+  {
+   "why": "Only the ML-KEM wire is broken, for every session. The X25519 wire still protects all of them.",
+   "sessions": [
+    {
+     "session": "S1",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 1
+    },
+    {
+     "session": "S2",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S3",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 3
+    },
+    {
+     "session": "S4",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S5",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 3
+    },
+    {
+     "session": "S6",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 1
+    }
+   ],
+   "recovered": [
+    {
+     "secret": "bob_mlkem_private_key",
+     "bob_key": 1
+    },
+    {
+     "secret": "bob_mlkem_private_key",
+     "bob_key": 2
+    },
+    {
+     "secret": "bob_mlkem_private_key",
+     "bob_key": 3
+    }
+   ],
+   "decrypts": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "Only the X25519 wire is broken, for every session, as a future quantum computer could do. The ML-KEM wire still protects all of them.",
+   "sessions": [
+    {
+     "session": "S1",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 1
+    },
+    {
+     "session": "S2",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S3",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 3
+    },
+    {
+     "session": "S4",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S5",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 3
+    },
+    {
+     "session": "S6",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 1
+    }
+   ],
+   "recovered": [
+    {
+     "secret": "bob_x25519_private_key",
+     "bob_key": 1
+    },
+    {
+     "secret": "bob_x25519_private_key",
+     "bob_key": 2
+    },
+    {
+     "secret": "bob_x25519_private_key",
+     "bob_key": 3
+    }
+   ],
+   "decrypts": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "Both wires are broken for every session.",
+   "sessions": [
+    {
+     "session": "S1",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 1
+    },
+    {
+     "session": "S2",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S3",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 3
+    },
+    {
+     "session": "S4",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S5",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 3
+    },
+    {
+     "session": "S6",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 1
+    }
+   ],
+   "recovered": [
+    {
+     "secret": "bob_x25519_private_key",
+     "bob_key": 1
+    },
+    {
+     "secret": "bob_x25519_private_key",
+     "bob_key": 2
+    },
+    {
+     "secret": "bob_x25519_private_key",
+     "bob_key": 3
+    },
+    {
+     "secret": "bob_mlkem_private_key",
+     "bob_key": 1
+    },
+    {
+     "secret": "bob_mlkem_private_key",
+     "bob_key": 2
+    },
+    {
+     "secret": "bob_mlkem_private_key",
+     "bob_key": 3
+    }
+   ],
+   "decrypts": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "why": "Two secrets for the same wire count once. S1 has two ways to its X25519 secret and S2 has two ways to its ML-KEM secret, and both stay closed. Only S3 has one secret for each wire.",
+   "sessions": [
+    {
+     "session": "S1",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 1
+    },
+    {
+     "session": "S2",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S3",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S4",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 1
+    },
+    {
+     "session": "S5",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 3
+    },
+    {
+     "session": "S6",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 3
+    }
+   ],
+   "recovered": [
+    {
+     "secret": "bob_x25519_private_key",
+     "bob_key": 1
+    },
+    {
+     "secret": "alice_x25519_private_key",
+     "session": "S1"
+    },
+    {
+     "secret": "bob_mlkem_private_key",
+     "bob_key": 2
+    },
+    {
+     "secret": "mlkem_shared_secret",
+     "session": "S2"
+    }
+   ],
+   "decrypts": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "No private key of Bob is lost. S2 and S3 lose both of their own secrets. S1 and S4 lose one each.",
+   "sessions": [
+    {
+     "session": "S1",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 1
+    },
+    {
+     "session": "S2",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 1
+    },
+    {
+     "session": "S3",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S4",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S5",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 3
+    },
+    {
+     "session": "S6",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 3
+    }
+   ],
+   "recovered": [
+    {
+     "secret": "alice_x25519_private_key",
+     "session": "S1"
+    },
+    {
+     "secret": "alice_x25519_private_key",
+     "session": "S2"
+    },
+    {
+     "secret": "alice_x25519_private_key",
+     "session": "S3"
+    },
+    {
+     "secret": "mlkem_shared_secret",
+     "session": "S2"
+    },
+    {
+     "secret": "mlkem_shared_secret",
+     "session": "S3"
+    },
+    {
+     "secret": "mlkem_shared_secret",
+     "session": "S4"
+    }
+   ],
+   "decrypts": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "Four different ways to hold both secrets, in S1 to S4. S5 lacks the ML-KEM secret and S6 lacks the X25519 secret.",
+   "sessions": [
+    {
+     "session": "S1",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 1
+    },
+    {
+     "session": "S2",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S3",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 1
+    },
+    {
+     "session": "S4",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S5",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 3
+    },
+    {
+     "session": "S6",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 1
+    }
+   ],
+   "recovered": [
+    {
+     "secret": "bob_x25519_private_key",
+     "bob_key": 1
+    },
+    {
+     "secret": "bob_mlkem_private_key",
+     "bob_key": 1
+    },
+    {
+     "secret": "mlkem_shared_secret",
+     "session": "S2"
+    },
+    {
+     "secret": "alice_x25519_private_key",
+     "session": "S3"
+    },
+    {
+     "secret": "alice_x25519_private_key",
+     "session": "S4"
+    },
+    {
+     "secret": "mlkem_shared_secret",
+     "session": "S4"
+    }
+   ],
+   "decrypts": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "The numbers of the X25519 keys and of the ML-KEM keys are separate. X25519 key 2 says nothing about ML-KEM key 2.",
+   "sessions": [
+    {
+     "session": "S1",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S2",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 3
+    },
+    {
+     "session": "S3",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 2
+    },
+    {
+     "session": "S4",
+     "bob_x25519_key": 3,
+     "bob_mlkem_key": 3
+    },
+    {
+     "session": "S5",
+     "bob_x25519_key": 1,
+     "bob_mlkem_key": 1
+    },
+    {
+     "session": "S6",
+     "bob_x25519_key": 2,
+     "bob_mlkem_key": 3
+    }
+   ],
+   "recovered": [
+    {
+     "secret": "bob_x25519_private_key",
+     "bob_key": 2
+    },
+    {
+     "secret": "bob_mlkem_private_key",
+     "bob_key": 3
+    }
+   ],
+   "decrypts": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    true
+   ]
+  }
+ ]
+}

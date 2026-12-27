@@ -102,7 +102,7 @@ async function main() {
     await mpage.waitForSelector('.stepper', { timeout: 15000 });
 
     // Horizontal overflow check across every tab.
-    const tabs = ['handshake', 'wires', 'threat', 'deployed', 'why'];
+    const tabs = ['handshake', 'wires', 'threat', 'deployed', 'why', 'challenge'];
     let overflowFound = false;
     for (const tab of tabs) {
       await mpage.click(`#tab-${tab}`);

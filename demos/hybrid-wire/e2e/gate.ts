@@ -163,8 +163,8 @@ export async function assertSingleBanner(page: Page): Promise<void> {
   expect(banners, 'exactly one banner landmark').toBe(1);
 }
 
-/** The five tab ids, in the order the tablist renders them. */
-export const TAB_IDS = ['handshake', 'wires', 'threat', 'deployed', 'why'] as const;
+/** The six tab ids, in the order the tablist renders them. `challenge.spec.ts` scans the last one. */
+export const TAB_IDS = ['handshake', 'wires', 'threat', 'deployed', 'why', 'challenge'] as const;
 
 /**
  * Load the page in a known theme with reduced motion actually in effect, and
@@ -211,8 +211,10 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // ── Every shipped default ───────────────────────────────────────────────
   // The handshake tab is selected, and it is the ONLY tab whose panel exists:
-  // `render()` emits one `<div id="tab-panel-<active>">`, so the other four tab
-  // buttons point `aria-controls` at ids that are not in the document.
+  // `render()` emits one `<div id="tab-panel-<active>">`, so four other tab
+  // buttons point `aria-controls` at ids that are not in the document. The
+  // Challenge is always in the document, but hidden and without a role until
+  // its tab is open.
   await expect(page.locator('#tab-handshake')).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('[role="tabpanel"]')).toHaveCount(1);
   await expect(page.locator('[role="tab"]')).toHaveCount(TAB_IDS.length);

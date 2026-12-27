@@ -13,8 +13,10 @@ import {
 import { decryptMessage, encryptMessage, type EncryptedMessage, type HybridSession } from './crypto/session';
 import { bytesEqual, fingerprint, formatMs, nowMs, shortHex, toHex, toHexSpaced } from './crypto/utils';
 import { generateX25519KeyPair, x25519SharedSecret, type X25519KeyPair } from './crypto/x25519';
+import { placeCallout } from './challenge/panel';
+import { mountHybridWireChallenge } from './student-challenge';
 
-type TabId = 'handshake' | 'wires' | 'threat' | 'deployed' | 'why';
+type TabId = 'handshake' | 'wires' | 'threat' | 'deployed' | 'why' | 'challenge';
 
 interface HandshakeTimeline {
   bobKeys: HybridKeyPair;
@@ -65,6 +67,7 @@ const tabs: Array<{ id: TabId; label: string }> = [
   { id: 'threat', label: 'Threat model' },
   { id: 'deployed', label: 'Deployed today' },
   { id: 'why', label: 'Why hybrid' },
+  { id: 'challenge', label: 'Challenge' },
 ];
 
 const stepTitles = [
@@ -136,6 +139,16 @@ if (!appRoot) {
   throw new Error('Application root element was not found.');
 }
 
+/**
+ * The Challenge stands in index.html, next to #app. render() replaces everything inside #app, and
+ * that must never throw away the program that a student is writing.
+ */
+const challengePanel = document.getElementById('challenge')!;
+
+function panelId(tab: TabId): string {
+  return tab === 'challenge' ? 'challenge' : 'tab-panel-' + tab;
+}
+
 const state: AppState = {
   activeTab: 'handshake',
   currentStep: 1,
@@ -201,7 +214,7 @@ function renderTabs(): string {
     .map(function (tab, index) {
       const isActive = state.activeTab === tab.id;
       const number = String(index + 1).padStart(2, '0');
-      return '<button class="exhibit-strip-item" type="button" data-tab="' + tab.id + '" role="tab" aria-selected="' + isActive + '" aria-controls="tab-panel-' + tab.id + '" id="tab-' + tab.id + '"><span class="exhibit-strip-num" aria-hidden="true">' + number + '</span> ' + tab.label + '</button>';
+      return '<button class="exhibit-strip-item" type="button" data-tab="' + tab.id + '" role="tab" aria-selected="' + isActive + '" aria-controls="' + panelId(tab.id) + '" id="tab-' + tab.id + '"><span class="exhibit-strip-num" aria-hidden="true">' + number + '</span> ' + tab.label + '</button>';
     })
     .join('');
 }
@@ -914,17 +927,20 @@ function renderNotice(): string {
 }
 
 function render(): void {
+  const showsChallenge = state.activeTab === 'challenge';
   appRoot!.innerHTML = [
     '<div class="app-shell">',
     renderHero(),
     '<nav class="exhibit-strip" role="tablist" aria-label="Demo sections">' + renderTabs() + '</nav>',
-    '<div id="tab-panel-' + state.activeTab + '" role="tabpanel" aria-labelledby="tab-' + state.activeTab + '">' + renderPanelContent() + '</div>',
+    showsChallenge ? '' : '<div id="' + panelId(state.activeTab) + '" role="tabpanel" aria-labelledby="tab-' + state.activeTab + '">' + renderPanelContent() + '</div>',
     '<div aria-live="polite" role="status">' + renderNotice() + '</div>',
-    '<p class="footer-note"><strong>Not production crypto — a teaching demo.</strong> This is a browser demonstration of the hybrid handshake, not a vetted, hardened, side-channel-resistant library. Use a reviewed TLS stack (for example the IETF X25519MLKEM768 group) for real deployments.</p>',
-    '<p class="footer-note">Offline runtime only: Vite + TypeScript + Web Crypto + verified noble packages.</p>',
     '</div>',
   ].join('');
 
+  challengePanel.hidden = !showsChallenge;
+  if (showsChallenge) challengePanel.setAttribute('role', 'tabpanel');
+  else challengePanel.removeAttribute('role');
+  placeCallout();
   attachListeners();
   syncThemeToggleButton();
 }
@@ -946,7 +962,7 @@ function attachListeners(): void {
           newTab.focus({ preventScroll: true });
         }
         if (fromPointer) {
-          document.querySelector<HTMLElement>('#tab-panel-' + nextTab)?.scrollIntoView({ block: 'start' });
+          document.querySelector<HTMLElement>('#' + panelId(nextTab))?.scrollIntoView({ block: 'start' });
         } else if (newTab) {
           newTab.scrollIntoView({ block: 'nearest' });
         }
@@ -994,7 +1010,15 @@ function attachListeners(): void {
   const resetButton = document.querySelector<HTMLButtonElement>('#reset-handshake');
   if (resetButton) {
     resetButton.onclick = function () {
-      void initializeHandshake();
+      mountHybridWireChallenge(challengePanel, function () {
+  if (state.activeTab === 'challenge') {
+    return;
+  }
+  state.activeTab = 'challenge';
+  render();
+});
+
+void initializeHandshake();
     };
   }
 
@@ -1295,5 +1319,13 @@ async function handleBenchmark(): Promise<void> {
     render();
   }
 }
+
+mountHybridWireChallenge(challengePanel, function () {
+  if (state.activeTab === 'challenge') {
+    return;
+  }
+  state.activeTab = 'challenge';
+  render();
+});
 
 void initializeHandshake();
