@@ -322,8 +322,8 @@ code {
 
 /* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names. The
    lab's surfaces are translucent, so the panel names the opaque colours that they come out as. */
-.challenge-callout { margin: 0; }
-.challenge-callout a { font-weight: 700; }
+aside.challenge-callout { margin: 0; border: 1px solid #60a5fa; }
+aside.challenge-callout a { color: #60a5fa; font-weight: 700; }
 #challenge {
   --student-accent: #60a5fa;
   --student-accent-hover: #93c5fd;
