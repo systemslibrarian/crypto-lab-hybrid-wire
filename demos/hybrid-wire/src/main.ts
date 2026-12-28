@@ -81,7 +81,7 @@ const stepTitles = [
 
 const stepDetails = [
   'Bob prepares the classical and post-quantum public keys he will publish to Alice.',
-  'Alice creates a one-time X25519 private key so forward secrecy still applies.',
+  'Alice creates an X25519 private key for this session only. Once she deletes it, nothing on her side can open the session later, but Bob’s private keys still could.',
   'The purple wire carries the ML-KEM ciphertext back to Bob with a 32-byte shared secret inside.',
   'The blue wire produces the same X25519 shared secret on both sides.',
   'Bob opens the ML-KEM ciphertext and recovers the exact same 32-byte PQ secret as Alice.',
