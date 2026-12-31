@@ -17,8 +17,8 @@
     "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs"
   },
   "dependencies": {
-    "@noble/curves": "^2.5.1",
-    "@noble/post-quantum": "^0.8.0"
+    "@noble/curves": "^2.5.2",
+    "@noble/post-quantum": "^0.8.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -27,7 +27,7 @@
     "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "playwright": "^1.61.1",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "readingTargets": [
